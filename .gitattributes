@@ -7,3 +7,4 @@
 *.ico binary
 *.png binary
 *.min.js text eol=lf
+dist/*.exe filter=lfs diff=lfs merge=lfs -text

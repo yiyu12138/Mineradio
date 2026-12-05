@@ -21,6 +21,10 @@
       "buildResources": "build"
     },
     "afterPack": "build/after-pack.js",
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
     "toolsets": {
       "winCodeSign": "1.1.0"
     },
