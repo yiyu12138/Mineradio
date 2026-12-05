@@ -1,4 +1,4 @@
-const { app, BrowserWindow, ipcMain, shell, screen, session, globalShortcut, dialog, Tray, Menu, protocol, desktopCapturer, powerMonitor } = require('electron');
+const { app, BrowserWindow, ipcMain, shell, screen, session, globalShortcut, dialog, Tray, Menu, protocol, desktopCapturer, powerMonitor, safeStorage } = require('electron');
 const net = require('net');
 const http = require('http');
 const path = require('path');
@@ -14,6 +14,10 @@ const {
   LocalMusicLibrary,
   registerLocalMusicScheme,
 } = require('./local-music-library');
+const {
+  WebdavMusicLibrary,
+  registerWebdavScheme,
+} = require('./webdav-library');
 const { BuiltInPlaylistLibrary } = require('./built-in-playlist-library');
 const { WallpaperEngineRuntime } = require('./wallpaper-engine-runtime');
 const { FullDesktopModeRuntime } = require('./full-desktop-mode-runtime');
@@ -28,6 +32,7 @@ const { clearSpotifyToken } = require('../spotify-api');
 
 registerWallpaperEngineScheme(protocol);
 registerLocalMusicScheme(protocol);
+registerWebdavScheme(protocol);
 
 let mainWindow = null;
 let localServer = null;
@@ -161,6 +166,7 @@ fs.mkdirSync(NATIVE_HELPER_TEMP_PATH, { recursive: true });
 process.env.MINERADIO_NATIVE_TEMP_DIR = NATIVE_HELPER_TEMP_PATH;
 systemMemory.setNativeTempPath(NATIVE_HELPER_TEMP_PATH);
 const localMusicLibrary = new LocalMusicLibrary({ userDataPath: STABLE_USER_DATA_PATH });
+const webdavMusicLibrary = new WebdavMusicLibrary({ userDataPath: STABLE_USER_DATA_PATH, safeStorage });
 const builtInPlaylistLibrary = new BuiltInPlaylistLibrary({ userDataPath: STABLE_USER_DATA_PATH });
 const localMusicImportCapabilities = new Map();
 const wallpaperEngineLibrary = new WallpaperEngineLibrary({ userDataPath: STABLE_USER_DATA_PATH });
@@ -4562,10 +4568,96 @@ ipcMain.handle('mineradio-wallpaper-engine-stop-scene', async (event, payload = 
 
 ipcMain.handle('mineradio-local-library-list', async (event) => {
   if (!isTrustedMainWindowIpc(event)) return { ok: false, count: 0, tracks: [], error: 'UNTRUSTED_SENDER' };
+  let localResult = null;
+  let webdavResult = null;
   try {
-    return await localMusicLibrary.listTracks();
+    localResult = await localMusicLibrary.listTracks();
   } catch (error) {
-    return { ok: false, count: 0, tracks: [], error: error.message || 'LOCAL_LIBRARY_READ_FAILED' };
+    localResult = { ok: false, count: 0, tracks: [], error: error.message || 'LOCAL_LIBRARY_READ_FAILED' };
+  }
+  try {
+    webdavResult = await webdavMusicLibrary.listTracks();
+  } catch (error) {
+    webdavResult = { ok: false, count: 0, tracks: [], error: error.message || 'WEBDAV_LIBRARY_READ_FAILED' };
+  }
+  const localTracks = Array.isArray(localResult.tracks) ? localResult.tracks : [];
+  const webdavTracks = Array.isArray(webdavResult.tracks) ? webdavResult.tracks : [];
+  const tracks = localTracks.concat(webdavTracks);
+  if (localResult.ok !== true && webdavResult.ok !== true) {
+    return {
+      ok: false,
+      count: 0,
+      tracks: [],
+      error: localResult.error || webdavResult.error || 'LOCAL_LIBRARY_READ_FAILED',
+    };
+  }
+  return {
+    ok: true,
+    version: Math.max(Number(localResult.version) || 0, Number(webdavResult.version) || 0) || 1,
+    count: tracks.length,
+    localCount: localTracks.length,
+    webdavCount: webdavTracks.length,
+    tracks,
+  };
+});
+
+ipcMain.handle('mineradio-webdav-list-servers', async (event) => {
+  if (!isTrustedMainWindowIpc(event)) return { ok: false, count: 0, servers: [], error: 'UNTRUSTED_SENDER' };
+  try {
+    return webdavMusicLibrary.listServers();
+  } catch (error) {
+    return { ok: false, count: 0, servers: [], error: error.message || 'WEBDAV_SERVER_LIST_FAILED' };
+  }
+});
+
+ipcMain.handle('mineradio-webdav-save-server', async (event, payload = {}) => {
+  if (!isTrustedMainWindowIpc(event)) return { ok: false, error: 'UNTRUSTED_SENDER' };
+  try {
+    return await webdavMusicLibrary.saveServer(payload || {});
+  } catch (error) {
+    return { ok: false, error: error.code || error.message || 'WEBDAV_SERVER_SAVE_FAILED' };
+  }
+});
+
+ipcMain.handle('mineradio-webdav-delete-server', async (event, id) => {
+  if (!isTrustedMainWindowIpc(event)) return { ok: false, error: 'UNTRUSTED_SENDER' };
+  try {
+    return await webdavMusicLibrary.deleteServer(id);
+  } catch (error) {
+    return { ok: false, error: error.code || error.message || 'WEBDAV_SERVER_DELETE_FAILED' };
+  }
+});
+
+ipcMain.handle('mineradio-webdav-test', async (event, payload = {}) => {
+  if (!isTrustedMainWindowIpc(event)) return { ok: false, error: 'UNTRUSTED_SENDER' };
+  try {
+    return await webdavMusicLibrary.testConnection(payload || {});
+  } catch (error) {
+    return { ok: false, error: error.code || error.message || 'WEBDAV_TEST_FAILED' };
+  }
+});
+
+ipcMain.handle('mineradio-webdav-scan', async (event, id) => {
+  if (!isTrustedMainWindowIpc(event)) return { ok: false, error: 'UNTRUSTED_SENDER' };
+  const sender = event.sender;
+  const sendProgress = (payload) => {
+    try {
+      if (sender && !sender.isDestroyed()) sender.send('mineradio-webdav-scan-progress', payload || {});
+    } catch (_) {}
+  };
+  try {
+    return await webdavMusicLibrary.scanServer(id, { onProgress: sendProgress });
+  } catch (error) {
+    return { ok: false, error: error.code || error.message || 'WEBDAV_SCAN_FAILED' };
+  }
+});
+
+ipcMain.handle('mineradio-webdav-list-tracks', async (event, id) => {
+  if (!isTrustedMainWindowIpc(event)) return { ok: false, count: 0, tracks: [], error: 'UNTRUSTED_SENDER' };
+  try {
+    return await webdavMusicLibrary.listTracksForServer(id);
+  } catch (error) {
+    return { ok: false, count: 0, tracks: [], error: error.message || 'WEBDAV_TRACK_LIST_FAILED' };
   }
 });
 
@@ -4616,7 +4708,11 @@ ipcMain.handle('mineradio-built-in-playlist-reorder-track', async (event, id, fr
 ipcMain.handle('mineradio-local-library-lyric', async (event, localFileId) => {
   if (!isTrustedMainWindowIpc(event)) return { ok: false, lyric: '', lyricSource: '', error: 'UNTRUSTED_SENDER' };
   try {
-    return localMusicLibrary.lyricForTrack(localFileId);
+    const localResult = localMusicLibrary.lyricForTrack(localFileId);
+    if (localResult && localResult.ok !== false) return localResult;
+    const webdavResult = await webdavMusicLibrary.lyricForTrack(localFileId);
+    if (webdavResult && webdavResult.error !== 'WEBDAV_TRACK_NOT_FOUND') return webdavResult;
+    return localResult;
   } catch (error) {
     return { ok: false, lyric: '', lyricSource: '', error: error.message || 'LOCAL_LYRIC_READ_FAILED' };
   }
@@ -5935,6 +6031,11 @@ if (!gotSingleInstanceLock) {
       await localMusicLibrary.installProtocol(protocol);
     } catch (error) {
       console.warn('[LocalMusic] media protocol unavailable:', error && error.message || error);
+    }
+    try {
+      await webdavMusicLibrary.installProtocol(protocol);
+    } catch (error) {
+      console.warn('[WebDAV] media protocol unavailable:', error && error.message || error);
     }
     try {
       await wallpaperEngineLibrary.installProtocol(protocol);

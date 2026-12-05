@@ -42,6 +42,18 @@ contextBridge.exposeInMainWorld('desktopWindow', {
   },
   listLocalMusicLibrary: () => ipcRenderer.invoke('mineradio-local-library-list'),
   readLocalMusicLyric: (localFileId) => ipcRenderer.invoke('mineradio-local-library-lyric', String(localFileId || '')),
+  listWebdavServers: () => ipcRenderer.invoke('mineradio-webdav-list-servers'),
+  saveWebdavServer: (payload) => ipcRenderer.invoke('mineradio-webdav-save-server', payload || {}),
+  deleteWebdavServer: (id) => ipcRenderer.invoke('mineradio-webdav-delete-server', String(id || '')),
+  testWebdavConnection: (payload) => ipcRenderer.invoke('mineradio-webdav-test', payload || {}),
+  scanWebdavServer: (id) => ipcRenderer.invoke('mineradio-webdav-scan', String(id || '')),
+  listWebdavTracks: (id) => ipcRenderer.invoke('mineradio-webdav-list-tracks', String(id || '')),
+  onWebdavScanProgress: (callback) => {
+    if (typeof callback !== 'function') return () => {};
+    const listener = (_event, payload) => callback(payload || {});
+    ipcRenderer.on('mineradio-webdav-scan-progress', listener);
+    return () => ipcRenderer.removeListener('mineradio-webdav-scan-progress', listener);
+  },
   listBuiltInPlaylists: () => ipcRenderer.invoke('mineradio-built-in-playlists-list'),
   readBuiltInPlaylist: (id, options) => ipcRenderer.invoke('mineradio-built-in-playlist-page', String(id || ''), options || {}),
   createBuiltInPlaylist: (name) => ipcRenderer.invoke('mineradio-built-in-playlist-create', String(name || '')),

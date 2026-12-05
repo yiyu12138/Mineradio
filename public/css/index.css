@@ -18574,3 +18574,237 @@ body.desktop-shell.desktop-wallpaper-mode.diy-mode #bottom-bar.stage-mode {
     width: calc(100vw - var(--desktop-safe-left) - var(--desktop-safe-right) - 24px);
   }
 }
+
+/* ---------- NAS / WebDAV 音乐库 ---------- */
+#webdav-modal .webdav-modal {
+  max-width: 760px;
+  width: min(760px, calc(100vw - 48px));
+  max-height: min(820px, calc(100vh - 64px));
+  overflow-y: auto;
+  text-align: left;
+  padding: 28px 30px 24px;
+  scrollbar-width: thin
+}
+
+#webdav-modal .webdav-intro {
+  margin: -6px 0 18px;
+  font-size: 12px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, .48)
+}
+
+#webdav-modal .webdav-section {
+  border-top: 1px solid rgba(255, 255, 255, .07);
+  padding-top: 16px;
+  margin-top: 16px
+}
+
+#webdav-modal .webdav-form-section {
+  margin-top: 20px
+}
+
+#webdav-modal .webdav-section-title {
+  font-size: 11px;
+  font-weight: 760;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: rgba(244, 210, 138, .72);
+  margin-bottom: 10px
+}
+
+#webdav-modal .webdav-server-list {
+  display: grid;
+  gap: 8px;
+  max-height: 230px;
+  overflow-y: auto;
+  padding-right: 2px
+}
+
+#webdav-modal .webdav-empty {
+  padding: 14px 16px;
+  border: 1px dashed rgba(255, 255, 255, .10);
+  border-radius: 10px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, .42);
+  text-align: center
+}
+
+#webdav-modal .webdav-server-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid rgba(255, 255, 255, .08);
+  border-radius: 11px;
+  background: rgba(255, 255, 255, .035)
+}
+
+#webdav-modal .webdav-server-item.busy {
+  border-color: rgba(244, 210, 138, .32);
+  background: rgba(244, 210, 138, .06)
+}
+
+#webdav-modal .webdav-server-copy {
+  min-width: 0
+}
+
+#webdav-modal .webdav-server-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, .92);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+#webdav-modal .webdav-server-sub {
+  margin-top: 3px;
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, .40);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis
+}
+
+#webdav-modal .webdav-server-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  flex: 0 0 auto
+}
+
+#webdav-modal .webdav-mini-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, .13);
+  background: rgba(255, 255, 255, .04);
+  color: rgba(255, 255, 255, .78);
+  font-family: inherit;
+  font-size: 10.5px;
+  cursor: pointer;
+  transition: background .18s, border-color .18s, color .18s
+}
+
+#webdav-modal .webdav-mini-btn:hover {
+  background: rgba(255, 255, 255, .10);
+  border-color: rgba(255, 255, 255, .24);
+  color: #fff
+}
+
+#webdav-modal .webdav-mini-btn.primary {
+  border-color: rgba(244, 210, 138, .38);
+  color: var(--champagne)
+}
+
+#webdav-modal .webdav-mini-btn.danger:hover {
+  border-color: rgba(255, 96, 96, .45);
+  color: #ff8d8d
+}
+
+#webdav-modal .webdav-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 12px
+}
+
+#webdav-modal .webdav-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px
+}
+
+#webdav-modal .webdav-field-wide {
+  grid-column: 1 / -1
+}
+
+#webdav-modal .webdav-field > span {
+  font-size: 10.5px;
+  letter-spacing: .04em;
+  color: rgba(255, 255, 255, .44)
+}
+
+#webdav-modal .webdav-field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(0, 0, 0, .28);
+  color: #fff;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  transition: border-color .18s, box-shadow .18s
+}
+
+#webdav-modal .webdav-field input::placeholder {
+  color: rgba(255, 255, 255, .26)
+}
+
+#webdav-modal .webdav-field input:focus {
+  border-color: rgba(244, 210, 138, .44);
+  box-shadow: 0 0 0 3px rgba(244, 210, 138, .08)
+}
+
+#webdav-modal .webdav-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, .52);
+  cursor: pointer
+}
+
+#webdav-modal .webdav-check input {
+  accent-color: var(--champagne);
+  width: 14px;
+  height: 14px
+}
+
+#webdav-modal .webdav-status {
+  min-height: 16px;
+  margin-top: 10px;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, .46);
+  word-break: break-word
+}
+
+#webdav-modal .webdav-status.success {
+  color: rgba(140, 222, 158, .86)
+}
+
+#webdav-modal .webdav-status.error {
+  color: rgba(255, 132, 132, .9)
+}
+
+#webdav-modal .webdav-btn-row {
+  margin-top: 14px;
+  justify-content: flex-end
+}
+
+@media (max-width:640px) {
+  #webdav-modal .webdav-modal {
+    padding: 22px 18px 20px
+  }
+
+  #webdav-modal .webdav-form-grid {
+    grid-template-columns: 1fr
+  }
+
+  #webdav-modal .webdav-field-wide {
+    grid-column: auto
+  }
+
+  #webdav-modal .webdav-server-item {
+    align-items: flex-start;
+    flex-direction: column
+  }
+
+  #webdav-modal .webdav-server-actions {
+    justify-content: flex-start
+  }
+}

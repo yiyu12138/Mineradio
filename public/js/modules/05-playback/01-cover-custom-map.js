@@ -26,7 +26,7 @@ function isInlineCoverSrc(src) {
   return typeof src === 'string' && (
     /^data:image\//i.test(src) ||
     /^blob:/i.test(src) ||
-    /^mineradio-local:\/\/cover\//i.test(src)
+    /^mineradio-(?:local|webdav):\/\/cover\//i.test(src)
   );
 }
 function isProxyableCoverUrl(url) {

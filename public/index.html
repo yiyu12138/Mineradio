@@ -149,6 +149,12 @@
               <path d="M8 13h8" />
               <path d="M12 9v8" />
             </svg><span><strong>多曲文件夹</strong><small>批量导入到队列</small></span></button>
+          <button class="upload-choice" type="button" onclick="closeUploadPanel(); openWebdavModal()"><svg
+              viewBox="0 0 24 24" fill="none" stroke-width="2">
+              <rect x="2.5" y="4" width="19" height="7" rx="2" />
+              <rect x="2.5" y="13" width="19" height="7" rx="2" />
+              <path d="M6.5 7.5h.01M6.5 16.5h.01M10 7.5h4M10 16.5h4" />
+            </svg><span><strong>NAS 音乐库</strong><small>连接 WebDAV 串流播放</small></span></button>
         </div>
         <div id="upload-tip" role="status" aria-live="polite">
           <button class="upload-tip-close" onclick="closeUploadTip(true)" aria-label="关闭提示">×</button>
@@ -1782,6 +1788,46 @@
           <button id="local-beat-cancel-btn" class="modal-btn" onclick="cancelLocalBeatAnalysis()"
             style="display:none">取消</button>
           <button id="local-beat-start-btn" class="modal-btn primary" onclick="startLocalBeatAnalysis()">开始分析</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="webdav-modal" class="modal-mask">
+      <div class="modal webdav-modal">
+        <h2>NAS 音乐库 · WebDAV</h2>
+        <p class="webdav-intro">连接支持 WebDAV 的 NAS（群晖、威联通、飞牛、Nextcloud 等），音乐直接从 NAS 串流播放，不会复制文件。扫描后会并入本地曲库，下次启动自动恢复。</p>
+        <div class="webdav-section">
+          <div class="webdav-section-title">已连接的 NAS</div>
+          <div id="webdav-server-list" class="webdav-server-list">
+            <div class="webdav-empty">正在读取…</div>
+          </div>
+        </div>
+        <div class="webdav-section webdav-form-section">
+          <div class="webdav-section-title">添加 / 编辑连接</div>
+          <div class="webdav-form-grid">
+            <label class="webdav-field"><span>名称</span>
+              <input id="webdav-name" type="text" maxlength="80" placeholder="例如：家里的群晖" autocomplete="off">
+            </label>
+            <label class="webdav-field webdav-field-wide"><span>WebDAV 地址</span>
+              <input id="webdav-url" type="url" placeholder="https://192.168.1.10:5006/music/" autocomplete="off" spellcheck="false">
+            </label>
+            <label class="webdav-field"><span>用户名</span>
+              <input id="webdav-user" type="text" maxlength="256" placeholder="留空表示匿名" autocomplete="username" spellcheck="false">
+            </label>
+            <label class="webdav-field"><span>密码</span>
+              <input id="webdav-pass" type="password" maxlength="512" placeholder="密码（可选）" autocomplete="current-password">
+            </label>
+          </div>
+          <label class="webdav-check">
+            <input id="webdav-insecure" type="checkbox">
+            <span>允许自签名 HTTPS 证书（NAS 常见）</span>
+          </label>
+          <div id="webdav-status" class="webdav-status" role="status" aria-live="polite"></div>
+          <div class="btn-row webdav-btn-row">
+            <button class="modal-btn" type="button" onclick="closeWebdavModal()">关闭</button>
+            <button class="modal-btn" type="button" onclick="testWebdavConnectionFromForm()">测试连接</button>
+            <button class="modal-btn primary" id="webdav-save-btn" type="button" onclick="saveWebdavServerFromForm()">保存并扫描</button>
+          </div>
         </div>
       </div>
     </div>
