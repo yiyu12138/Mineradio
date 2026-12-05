@@ -272,6 +272,17 @@
               <span class="home-radio-entry-art" aria-hidden="true"><i></i><i></i></span>
               <span class="home-next-arrow" aria-hidden="true">›</span>
             </button>
+
+            <button class="home-insight-card home-ranking-entry home-webdav-entry" type="button"
+              onclick="openWebdavModal()" aria-label="连接 NAS 音乐库">
+              <span class="home-ranking-entry-copy">
+                <span class="home-insight-kicker">NAS LIBRARY · NAS 音乐库</span>
+                <span class="home-ranking-entry-title">连接 WebDAV 串流播放</span>
+                <span class="home-ranking-entry-sub">群晖 / 威联通 / 飞牛 / Nextcloud，不用复制音乐文件</span>
+              </span>
+              <span class="home-ranking-entry-art home-webdav-entry-art" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="home-next-arrow" aria-hidden="true">›</span>
+            </button>
           </div>
 
           <div class="home-legacy-rail" aria-hidden="true">
@@ -315,6 +326,15 @@
     <div id="top-right">
       <button id="user-capsule-hide-btn" class="user-capsule-hide-btn" type="button"
         onclick="toggleUserCapsuleAutoHide(event)" title="自动隐藏账号胶囊">‹</button>
+      <button id="webdav-top-btn" class="icon-btn" type="button" onclick="openWebdavModal()"
+        title="连接 NAS / WebDAV" aria-label="连接 NAS / WebDAV">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+          <rect x="2.5" y="4" width="19" height="7" rx="2" />
+          <rect x="2.5" y="13" width="19" height="7" rx="2" />
+          <path d="M6.5 7.5h.01M6.5 16.5h.01M10 7.5h4M10 16.5h4" />
+        </svg>
+        <span class="webdav-top-label">NAS</span>
+      </button>
       <button id="home-btn" class="icon-btn" onclick="goHome()" title="回到 Home" aria-label="回到 Home">
         <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
           <path d="M3 10.8 12 3l9 7.8" />

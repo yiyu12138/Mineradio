@@ -19,18 +19,18 @@ Mineradio NAS 是一个面向 Windows 的桌面沉浸式音乐播放器。它保
 
 **推荐从 GitHub Releases 下载：**
 
-**[下载 Mineradio-2.2.0-Setup.exe](https://github.com/yiyu12138/Mineradio/releases/download/v2.2.0/Mineradio-2.2.0-Setup.exe)**（约 104 MB）
+**[下载 Mineradio-2.2.1-Setup.exe](https://github.com/yiyu12138/Mineradio/releases/download/v2.2.1/Mineradio-2.2.1-Setup.exe)**（约 104 MB）
 
-也可以使用仓库内的副本：[dist/Mineradio-2.2.0-Setup.exe](./dist/Mineradio-2.2.0-Setup.exe)。该副本使用 Git LFS 存储；如果克隆后文件只有几百字节，请安装 Git LFS 并执行 `git lfs pull`。
+也可以使用仓库内的副本：[dist/Mineradio-2.2.1-Setup.exe](./dist/Mineradio-2.2.1-Setup.exe)。该副本使用 Git LFS 存储；如果克隆后文件只有几百字节，请安装 Git LFS 并执行 `git lfs pull`。
 
 安装说明：
 
-1. 运行 `Mineradio-2.2.0-Setup.exe`，按向导完成安装。
+1. 运行 `Mineradio-2.2.1-Setup.exe`，按向导完成安装。
 2. 安装程序会创建桌面快捷方式和开始菜单入口。
 3. 安装包未做商业代码签名，Windows SmartScreen 可能提示“未知发布者”。确认文件来自本仓库后，可点击“更多信息”再选择“仍要运行”。
 4. 如果浏览器提示保留文件，请在下载列表中选择“保留”或“仍要保留”。
 
-> 不要使用 `win-unpacked` 目录代替安装包；正式分发请使用 `dist/Mineradio-2.2.0-Setup.exe`。
+> 不要使用 `win-unpacked` 目录代替安装包；正式分发请使用 `dist/Mineradio-2.2.1-Setup.exe`。
 
 ## 快速开始
 
@@ -152,7 +152,7 @@ npm run build:win
 产物位于 `dist/`：
 
 ```text
-dist/Mineradio-2.2.0-Setup.exe
+dist/Mineradio-2.2.1-Setup.exe
 ```
 
 只构建免安装目录：
@@ -181,7 +181,7 @@ dist/           构建产物（安装包）
 
 ## 版本
 
-当前版本：`2.2.0`
+当前版本：`2.2.1`
 
 构建日期：2026-12-05
 
