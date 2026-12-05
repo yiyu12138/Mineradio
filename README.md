@@ -17,11 +17,11 @@ Mineradio NAS 是一个面向 Windows 的桌面沉浸式音乐播放器。它保
 
 ## 下载与安装
 
-Windows 10 / 11 x64 安装包：
+**推荐从 GitHub Releases 下载：**
 
-**[下载 Mineradio-2.2.0-Setup.exe](./dist/Mineradio-2.2.0-Setup.exe)**（约 104 MB）
+**[下载 Mineradio-2.2.0-Setup.exe](https://github.com/yiyu12138/Mineradio/releases/download/v2.2.0/Mineradio-2.2.0-Setup.exe)**（约 104 MB）
 
-> 安装包使用 Git LFS 存储。如果克隆仓库后这个文件只有几百字节，请先安装 Git LFS 并执行 `git lfs pull`，或直接从仓库文件页面下载。
+也可以使用仓库内的副本：[dist/Mineradio-2.2.0-Setup.exe](./dist/Mineradio-2.2.0-Setup.exe)。该副本使用 Git LFS 存储；如果克隆后文件只有几百字节，请安装 Git LFS 并执行 `git lfs pull`。
 
 安装说明：
 
